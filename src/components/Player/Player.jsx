@@ -3,14 +3,15 @@ import AvailablePlayers from "./AvailablePlayers/AvailablePlayers";
 import SelectedPlayers from "./SelectedPlayers";
 
 const Player = ({ PlayerPromise, coin, setCoin }) => {
-  console.log(PlayerPromise);
+
   const players = use(PlayerPromise);
   const [selectedType, setSelected] = useState('Available')
+  const [selectedPlayer, setSelectedPlayer] = useState([]);
   return (
     <div>
       <div>
         <div className=" container mx-auto mt-5 flex justify-between items-center gap-4">
-          { selectedType === 'Available' ? <h2 className="font-bold">Available Player</h2> : <h2 className="font-bold">Selected Player</h2>}
+          { selectedType === 'Available' ? <h2 className="font-bold">Available Player</h2> : <h2 className="font-bold">Selected Player ( {selectedPlayer.length}/{players.length})</h2>}
           {/* name of each tab group should be unique */}
           <div className="tabs tabs-box">
             <input
@@ -37,10 +38,10 @@ const Player = ({ PlayerPromise, coin, setCoin }) => {
         </div>
       </div>
       {selectedType === 'Available' ? <div  className="grid grid-cols-1 md:grid-cols-3 container mx-auto mt-10 ">
-        {players.map((player) => (
-          <AvailablePlayers player={player} coin={coin} setCoin={setCoin} />
+        {players.map((player, index) => (
+          <AvailablePlayers key={index} player={player} coin={coin} setCoin={setCoin} selectedPlayer={selectedPlayer} setSelectedPlayer={setSelectedPlayer} />
         ))}
-      </div> : <SelectedPlayers/>}
+      </div> : < SelectedPlayers  selectedPlayer={selectedPlayer} setSelectedPlayer={setSelectedPlayer} coin={coin} setCoin={setCoin}/>}
     </div>
   );
 };

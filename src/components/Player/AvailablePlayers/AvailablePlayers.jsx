@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { FaFlagUsa, FaUser } from "react-icons/fa";
 
-const AvailablePlayers = ({ player, coin, setCoin }) => {
+const AvailablePlayers = ({ player, coin, setCoin, selectedPlayer, setSelectedPlayer }) => {
   const [ isSelected, setSelected] = useState(false);
   const handleBtn = () => {
     
@@ -15,6 +15,7 @@ const AvailablePlayers = ({ player, coin, setCoin }) => {
      }
      alert(`${player.playerName} is Selected`)
      setSelected(true)
+     setSelectedPlayer([...selectedPlayer, player])
   }
   return (
     <div>
