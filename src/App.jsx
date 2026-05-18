@@ -23,6 +23,7 @@ function App() {
       <Player  PlayerPromise={PlayerPromise} coin={coin} setCoin={setCoin}  />
      </Suspense>
       <Footer/>
+      
     </>
   );
 }
